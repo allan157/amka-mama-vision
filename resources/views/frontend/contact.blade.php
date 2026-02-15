@@ -73,50 +73,102 @@
 <!-- Contact Form & Map -->
 <section class="py-5 bg-light">
     <div class="container">
+        <!-- Success Message -->
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert" data-aos="fade-up">
+                <i class="fas fa-check-circle me-2"></i>
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <!-- Error Message -->
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert" data-aos="fade-up">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <!-- Validation Errors -->
+        @if($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show mb-4" data-aos="fade-up">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                Please fix the following errors:
+                <ul class="mb-0 mt-2">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         <div class="row">
             <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
                 <span class="story-badge">Send a Message</span>
                 <h2 class="display-5 fw-bold mb-4">We'd Love to <span class="text-primary">Hear From You</span></h2>
                 
-                <form action="{{ url('/contact/submit') }}" method="POST" class="contact-form">
+                <form action="{{ route('contact.submit') }}" method="POST" class="contact-form">
                     @csrf
                     <div class="row g-3">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="name" class="form-label">Your Name *</label>
-                                <input type="text" class="form-control" id="name" name="name" required>
+                                <input type="text" class="form-control @error('name') is-invalid @enderror" 
+                                       id="name" name="name" value="{{ old('name') }}" required>
+                                @error('name')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="email" class="form-label">Email Address *</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
+                                <input type="email" class="form-control @error('email') is-invalid @enderror" 
+                                       id="email" name="email" value="{{ old('email') }}" required>
+                                @error('email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" name="phone">
+                                <input type="tel" class="form-control @error('phone') is-invalid @enderror" 
+                                       id="phone" name="phone" value="{{ old('phone') }}">
+                                @error('phone')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="subject" class="form-label">Subject *</label>
-                                <select class="form-select" id="subject" name="subject" required>
+                                <select class="form-select @error('subject') is-invalid @enderror" 
+                                        id="subject" name="subject" required>
                                     <option value="">Select a topic</option>
-                                    <option value="general">General Inquiry</option>
-                                    <option value="programs">Program Information</option>
-                                    <option value="partnership">Partnership Opportunities</option>
-                                    <option value="donate">Donation Support</option>
-                                    <option value="volunteer">Volunteer</option>
-                                    <option value="other">Other</option>
+                                    <option value="general" {{ old('subject') == 'general' ? 'selected' : '' }}>General Inquiry</option>
+                                    <option value="programs" {{ old('subject') == 'programs' ? 'selected' : '' }}>Program Information</option>
+                                    <option value="partnership" {{ old('subject') == 'partnership' ? 'selected' : '' }}>Partnership Opportunities</option>
+                                    <option value="donate" {{ old('subject') == 'donate' ? 'selected' : '' }}>Donation Support</option>
+                                    <option value="volunteer" {{ old('subject') == 'volunteer' ? 'selected' : '' }}>Volunteer</option>
+                                    <option value="other" {{ old('subject') == 'other' ? 'selected' : '' }}>Other</option>
                                 </select>
+                                @error('subject')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="message" class="form-label">Your Message *</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                <textarea class="form-control @error('message') is-invalid @enderror" 
+                                          id="message" name="message" rows="5" required>{{ old('message') }}</textarea>
+                                @error('message')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-12">
@@ -490,6 +542,30 @@
     color: white;
     transform: translateY(-3px);
     box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+}
+
+/* Alert Styles */
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+    border-radius: 10px;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+    border-radius: 10px;
+}
+
+.alert ul {
+    padding-left: 1.5rem;
+}
+
+.invalid-feedback {
+    color: #E63946;
+    font-size: 0.875rem;
 }
 
 @media (max-width: 768px) {
