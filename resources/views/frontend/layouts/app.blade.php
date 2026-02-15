@@ -152,7 +152,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(230, 57, 70, 0.9) 0%, rgba(197, 48, 48, 0.9) 100%);
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.6) 0%, rgba(197, 48, 48, 0.6) 100%);
         }
         
         .hero-content {
@@ -333,6 +333,86 @@
                 font-size: 2.5rem;
             }
         }
+
+        /* Donate and Join buttons */
+        .donate-btn {
+            background: white;
+            color: var(--primary) !important;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .donate-btn i {
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .donate-btn:hover {
+            background: transparent;
+            color: white !important;
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .donate-btn:hover i {
+            color: white !important;
+        }
+
+        .join-btn {
+            background: transparent;
+            color: white !important;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .join-btn:hover {
+            background: white;
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .join-btn:hover i {
+            color: var(--primary) !important;
+        }
+
+        /* Scrolled navbar button styles */
+        .navbar.scrolled .donate-btn {
+            background: var(--primary);
+            color: white !important;
+            border-color: var(--primary);
+        }
+
+        .navbar.scrolled .donate-btn i {
+            color: white !important;
+        }
+
+        .navbar.scrolled .donate-btn:hover {
+            background: transparent;
+            color: var(--primary) !important;
+            border-color: var(--primary);
+        }
+
+        .navbar.scrolled .donate-btn:hover i {
+            color: var(--primary) !important;
+        }
+
+        .navbar.scrolled .join-btn {
+            background: transparent;
+            color: var(--primary) !important;
+            border-color: var(--primary);
+        }
+
+        .navbar.scrolled .join-btn:hover {
+            background: var(--primary);
+            color: white !important;
+            border-color: var(--primary);
+        }
+
+        .navbar.scrolled .join-btn:hover i {
+            color: white !important;
+        }
     </style>
 
     @stack('styles')
@@ -364,14 +444,14 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
-                    <li class="nav-item ms-lg-3">
-                        <a class="btn btn-red" href="{{ route('registration.create') }}">
-                            <i class="fas fa-user-plus me-2"></i>Join Us
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-light text-red fw-bold px-4 py-2 rounded-pill donate-btn" href="#">
+                            <i class="fas fa-heart me-2 text-red"></i>Donate
                         </a>
                     </li>
                     <li class="nav-item ms-lg-2">
-                        <a class="btn btn-outline-red" href="#">
-                            <i class="fas fa-heart me-2"></i>Donate
+                        <a class="btn btn-outline-light fw-bold px-4 py-2 rounded-pill join-btn" href="{{ route('registration.create') }}">
+                            <i class="fas fa-user-plus me-2"></i>Join Us
                         </a>
                     </li>
                 </ul>

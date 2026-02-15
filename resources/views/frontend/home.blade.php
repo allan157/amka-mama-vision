@@ -322,7 +322,7 @@
                         <p class="small mb-3">9-month comprehensive training with startup toolkit</p>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-white text-red px-3 py-2">Next intake: March 2026</span>
-                            <a href="{{ route('programmes') }}#tailoring" class="btn btn-sm btn-red rounded-pill">
+                            <a href="{{ route('registration.create') }}" class="btn btn-sm btn-red rounded-pill">
                                 Apply <i class="fas fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -338,7 +338,7 @@
                         <p class="small mb-3">Climate-smart farming and market access training</p>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-white text-success px-3 py-2">12 active cooperatives</span>
-                            <a href="{{ route('programmes') }}#agribusiness" class="btn btn-sm btn-red rounded-pill">
+                            <a href="{{ route('registration.create') }}" class="btn btn-sm btn-red rounded-pill">
                                 Join <i class="fas fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -354,7 +354,7 @@
                         <p class="small mb-3">Holistic support, counselling, and skills training</p>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-white text-danger px-3 py-2">800+ young mothers</span>
-                            <a href="{{ route('programmes') }}#teen-mothers" class="btn btn-sm btn-red rounded-pill">
+                            <a href="{{ route('registration.create') }}" class="btn btn-sm btn-red rounded-pill">
                                 Get help <i class="fas fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -454,7 +454,7 @@
                     <a href="#" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
                         <i class="fas fa-handshake me-2"></i>Partner With Us
                     </a>
-                    <a href="#" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                    <a href="{{ route('registration.create') }}" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
                         <i class="fas fa-hands-helping me-2"></i>Volunteer
                     </a>
                 </div>

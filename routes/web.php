@@ -33,8 +33,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/programmes', [ProgrammesController::class, 'index'])->name('programmes');
 Route::get('/impact', [ImpactController::class, 'index'])->name('impact');
-Route::get('/contact', [ContactController::class, 'index'])->name('contact');
-Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+Route::get('/contact', [ContactController::class, 'showForm'])->name('contact');
+Route::post('/contact/submit', [ContactController::class, 'submitForm'])->name('contact.submit');
 
 // MEMBERSHIP REGISTRATION ROUTES (Public)
 // Using '/register' path instead of '/membership/register' to match your controllers
