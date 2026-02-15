@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        @apply font-poppins text-gray-800 antialiased;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-semibold;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-amka-primary-600 hover:bg-amka-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 hover:shadow-lg transform hover:-translate-y-0.5;
+    }
+    
+    .btn-secondary {
+        @apply bg-white text-amka-primary-600 border border-amka-primary-600 hover:bg-amka-primary-50 font-medium py-3 px-6 rounded-lg transition-all duration-300;
+    }
+    
+    .card {
+        @apply bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300;
+    }
+    
+    .input-field {
+        @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amka-primary-500 focus:border-amka-primary-500 transition-all duration-300 outline-none;
+    }
+    
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    }
+    
+    .badge-success {
+        @apply bg-green-100 text-green-800;
+    }
+    
+    .badge-warning {
+        @apply bg-yellow-100 text-yellow-800;
+    }
+    
+    .badge-danger {
+        @apply bg-red-100 text-red-800;
+    }
+    
+    .badge-info {
+        @apply bg-blue-100 text-blue-800;
+    }
+    
+    .step-indicator {
+        @apply w-10 h-10 rounded-full flex items-center justify-center font-bold border-2 transition-all duration-300;
+    }
+    
+    .step-active {
+        @apply bg-amka-primary-600 text-white border-amka-primary-600;
+    }
+    
+    .step-completed {
+        @apply bg-green-100 text-green-600 border-green-600;
+    }
+    
+    .step-pending {
+        @apply bg-gray-100 text-gray-400 border-gray-300;
+    }
+}
